@@ -14,6 +14,8 @@ The Arduino IDE can open `firmware/MazeLab/MazeLab.ino` directly. It uses only t
 
 Run `npm test` for logic checks, `npm run test:browser` for the Edge GUI smoke test, and `npm run build` for the production frontend build.
 
+The Firmware workspace uses a localhost-only Vite endpoint to discover boards and run Arduino CLI compile/upload. Arduino CLI must be on `PATH`; close Web Serial before uploading. The endpoint accepts only Uno/Nano targets and COM-style upload ports.
+
 ## Capability and limits
 
 Runtime settings: board profile label, sensor/driver pins, sensor type and count, motor inversion, speed limits, PID gains, threshold, hand rule and calibration. Changing pins requires physically rewiring. Changing MCU family requires code review and recompilation. The GUI validates settings before transmission and the firmware validates each `SET` command. Settings are written to EEPROM on `SAVE`; a completed route is also saved. The route buffer holds 79 turns. Serial commands are documented in [protocol.md](docs/protocol.md).

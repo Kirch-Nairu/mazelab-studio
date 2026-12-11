@@ -10,6 +10,7 @@
 | Browser simulation | Pass | Edge smoke test selects the curved track and observes telemetry. |
 | Frontend production build | Pass | `npm run build`, Vite 7.3.8 and TypeScript. |
 | Uno/Nano firmware compilation | Pass | Arduino CLI 1.6.0, AVR core 1.8.8. Both: 13,302 B flash, 786 B RAM. |
+| GUI firmware compile and board discovery | Pass | Local API compiled Uno and returned Arduino CLI board-list JSON on this computer. No upload attempted. |
 | Serial reconnection and safe motor stop | Code reviewed only | Requires a real serial device to verify USB disconnect, watchdog behavior and driver outputs. |
 | Maze completion and optimized replay | Simulator UI only | Requires physical maze test; timed turns and marker geometry unqualified. |
 
