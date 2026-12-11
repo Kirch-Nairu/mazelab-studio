@@ -1,6 +1,6 @@
 # MazeLab Studio
 
-Local Arduino line follower and line maze project. The firmware is an Arduino IDE sketch; the GUI runs on localhost with React and Web Serial. No account or cloud service is needed. This is an educational prototype, not a physically qualified robot.
+MazeLab Studio is a configurable Arduino line follower and line maze platform with a localhost control interface. It includes Uno/Nano firmware, live telemetry, profile management, a simulator, and Windows setup scripts. The firmware has not been verified on physical hardware.
 
 ## Quick start on Windows
 
@@ -18,11 +18,11 @@ Runtime settings: board profile label, sensor/driver pins, sensor type and count
 
 The initial firmware supports Uno/Nano and 3, 5 or 6 analog sensors; 3, 5, 6 or 8 digital sensors; and up to 6 RC sensors. Eight RC sensors are rejected because timing and pin capacity have not been established for this implementation. A 500 ms all-sensors-active marker ends the maze. Timed turns need hardware calibration. Simple hand rules do not guarantee a solution in arbitrary cyclic mazes. Route simplification assumes a line maze with repeatable junction geometry and a known start orientation.
 
-## Project docs
+## Documentation
 
 - [Wiring and hardware matrix](docs/wiring.md)
 - [Calibration and algorithm](docs/algorithm.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Donor research and licenses](docs/donors.md)
-- [Project defense outline](docs/defense.md)
+- [Technical overview](docs/technical-overview.md)
 - [Test results and physical verification](docs/tests.md)
