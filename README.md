@@ -1,0 +1,28 @@
+# MazeLab Studio
+
+Local Arduino line follower and line maze project. The firmware is an Arduino IDE sketch; the GUI runs on localhost with React and Web Serial. No account or cloud service is needed. This is an educational prototype, not a physically qualified robot.
+
+## Quick start on Windows
+
+1. Install Node.js 20+, Arduino CLI and a Chromium browser with Web Serial (Chrome or Edge).
+2. Run `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`.
+3. Run `powershell -ExecutionPolicy Bypass -File scripts/launch.ps1`, then open the localhost URL shown by Vite.
+4. Use **Simulation** first. For hardware, wire the default profile in [wiring.md](docs/wiring.md), then compile/upload with `powershell -ExecutionPolicy Bypass -File scripts/build-firmware.ps1 -Board uno -Port COM3` (replace COM3).
+5. Close the serial connection before uploading. Connect at 115200 baud, calibrate sensors, apply settings, test motors with wheels raised, then follow a test line.
+
+The Arduino IDE can open `firmware/MazeLab/MazeLab.ino` directly. It uses only the Arduino core and EEPROM library.
+
+## Capability and limits
+
+Runtime settings: board profile label, sensor/driver pins, sensor type and count, motor inversion, speed limits, PID gains, threshold, hand rule and calibration. Changing pins requires physically rewiring. Changing MCU family requires code review and recompilation. The GUI validates settings before transmission and the firmware validates each `SET` command. Settings are written to EEPROM on `SAVE`; a completed route is also saved. The route buffer holds 79 turns. Serial commands are documented in [protocol.md](docs/protocol.md).
+
+The initial firmware supports Uno/Nano and 3, 5 or 6 analog sensors; 3, 5, 6 or 8 digital sensors; and up to 6 RC sensors. Eight RC sensors are rejected because timing and pin capacity have not been established for this implementation. A 500 ms all-sensors-active marker ends the maze. Timed turns need hardware calibration. Simple hand rules do not guarantee a solution in arbitrary cyclic mazes. Route simplification assumes a line maze with repeatable junction geometry and a known start orientation.
+
+## Project docs
+
+- [Wiring and hardware matrix](docs/wiring.md)
+- [Calibration and algorithm](docs/algorithm.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Donor research and licenses](docs/donors.md)
+- [Project defense outline](docs/defense.md)
+- [Test results and physical verification](docs/tests.md)
